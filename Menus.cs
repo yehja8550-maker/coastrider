@@ -75,14 +75,15 @@ public static class Menus
         Row("Traffic Density", qn, q, s.TrafficDensity, v => s.TrafficDensity = v);
         Row("Glow", oo, onOff, s.Glow, v => s.Glow = v);
         Row("Smoothing", oo, onOff, s.Smoothing, v => s.Smoothing = v);
+        Row("Effects", qn, q, s.Effects, v => s.Effects = v);
         Row("Frame Rate Cap", new[] { "30", "60", "Unlimited" }, new[] { FpsCap.Fps30, FpsCap.Fps60, FpsCap.Unlimited }, s.FrameCap,
             v => { s.FrameCap = v; g.ApplyFrameCap(); });
 
-        if (Ui.Button("Save", 46, 490, 120, 38)) _status = s.Save() ? "Saved." : "Save failed (see console).";
-        if (Ui.Button("Load", 174, 490, 120, 38)) { g.Graphics = GraphicsSettings.Load(); g.ApplyFrameCap(); _status = "Loaded."; }
-        if (Ui.Button("Defaults", 302, 490, 120, 38)) { g.Graphics = new GraphicsSettings(); g.ApplyFrameCap(); _status = "Defaults restored (not saved)."; }
-        if (Ui.Button("Close [O]", 430, 490, 130, 38)) g.CloseMenu();
-        Ui.Text(_status, 46, 540, 16, Color.Lime);
+        if (Ui.Button("Save", 46, 522, 120, 38)) _status = s.Save() ? "Saved." : "Save failed (see console).";
+        if (Ui.Button("Load", 174, 522, 120, 38)) { g.Graphics = GraphicsSettings.Load(); g.ApplyFrameCap(); _status = "Loaded."; }
+        if (Ui.Button("Defaults", 302, 522, 120, 38)) { g.Graphics = new GraphicsSettings(); g.ApplyFrameCap(); _status = "Defaults restored (not saved)."; }
+        if (Ui.Button("Close [O]", 430, 522, 130, 38)) g.CloseMenu();
+        Ui.Text(_status, 46, 572, 16, Color.Lime);
         Ui.Text(GraphicsSettings.FilePath, 46, 600, 10, Ui.Dim);
     }
 

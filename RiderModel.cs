@@ -93,7 +93,8 @@ public static class RiderModel
     }
 
     /// <param name="firstPerson">Hide head and torso so the camera sees past them.</param>
-    public static void Draw(in RiderPose p, Color jacket, Color helmet, bool firstPerson = false)
+    /// <param name="handRig">Steering rig: moves the hands with the handlebar (see BikeModel.SteerMatrix).</param>
+    public static void Draw(in RiderPose p, Color jacket, Color helmet, bool firstPerson = false, Matrix4x4? handRig = null)
     {
         var pants = new Color(44, 50, 74, 255);
         var skin = new Color(196, 140, 108, 255);
@@ -106,6 +107,7 @@ public static class RiderModel
         for (int s = -1; s <= 1; s += 2)
         {
             var hand = M(s < 0 ? p.HandL : p.HandR);
+            if (handRig.HasValue) hand = Vector3.Transform(hand, handRig.Value);
             var foot = M(s < 0 ? p.FootL : p.FootR);
             var hint = M(s < 0 ? p.KneeHintL : p.KneeHintR);
             var hipJ = hip + new Vector3(s * 0.11f, 0, 0);
@@ -128,12 +130,12 @@ public static class RiderModel
 
         if (firstPerson) return;
         Gfx.Ball(hip, new Vector3(0.17f, 0.12f, 0.14f), pants);
-        Gfx.Rod(hip, chest, 0.14f, jacket);
+        Gfx.SculptedBetween(hip, chest, 0.17f, 0.13f, jacket, 0.4f);
         Gfx.Ball(chest, new Vector3(0.21f, 0.16f, 0.15f), jacket);
         Gfx.Ball(Vector3.Lerp(hip, chest, 0.5f), new Vector3(0.175f, 0.06f, 0.155f), new Color(240, 240, 240, 255));
         var head = M(p.Head);
         Gfx.Rod(chest, head, 0.055f, skin);
-        Gfx.Ball(head, 0.155f, helmet);
+        Gfx.Sculpted(head, new Vector3(0.31f, 0.32f, 0.33f), 0, 0, 0, helmet, 0.55f);
         Gfx.Box(head + new Vector3(0, 0.01f, -0.135f), new Vector3(0.21f, 0.075f, 0.05f), new Color(36, 40, 60, 255));
         Gfx.Box(head + new Vector3(0, 0.152f, 0), new Vector3(0.045f, 0.012f, 0.2f), Color.RayWhite);
     }

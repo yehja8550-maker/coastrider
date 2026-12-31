@@ -36,6 +36,9 @@ public static class Highway
 
     public static float Yaw(double s) => -MathF.Atan((float)(Slope(s) - Slope(Origin)));
 
+    /// <summary>Change of road slope between s and the floating origin: how much the road shears sideways over a metre.</summary>
+    public static float SlopeDiff(double s) => (float)(Slope(s) - Slope(Origin));
+
     /// <summary>Model matrix that places a model (authored facing -Z) on the road.</summary>
     public static Matrix4x4 Place(float x, double s, float y = 0)
         => Matrix4x4.CreateRotationY(Yaw(s)) * Matrix4x4.CreateTranslation(ToRender(x, s, y));

@@ -54,7 +54,7 @@ public static class BikeCatalog
         new BikeSpec
         {
             Name = "Vespa PX 150", Engine = "150cc 2-stroke", UnlockPoints = 0, Style = BikeStyle.ClassicScooter,
-            TopSpeedKmh = 95, Acceleration = 4.2f, Braking = 9, Steering = 5.6f, Response = 7.5f, MaxLeanDeg = 28,
+            TopSpeedKmh = 95, Acceleration = 4.2f, Braking = 9, Steering = 4.6f, Response = 6.0f, MaxLeanDeg = 28,
             IdleHz = 34, RedlineHz = 128, Gears = 4, WheelieEase = 0.9f,
             Wheelbase = 1.28f, WheelRadius = 0.23f, TireWidth = 0.11f, SeatY = 0.80f, SeatF = -0.28f,
             BarY = 1.06f, BarF = 0.36f, BarHalfWidth = 0.34f, PegY = 0.34f, PegF = 0.20f, RiderLean = 0.06f,
@@ -63,7 +63,7 @@ public static class BikeCatalog
         new BikeSpec
         {
             Name = "Halawa Alicanto 150cc", Engine = "150cc single", UnlockPoints = 25_000, Style = BikeStyle.Commuter,
-            TopSpeedKmh = 115, Acceleration = 5.0f, Braking = 9.5f, Steering = 6.0f, Response = 7.8f, MaxLeanDeg = 34,
+            TopSpeedKmh = 115, Acceleration = 5.0f, Braking = 9.5f, Steering = 5.2f, Response = 7.0f, MaxLeanDeg = 34,
             IdleHz = 32, RedlineHz = 140, Gears = 5,
             Wheelbase = 1.32f, WheelRadius = 0.30f, TireWidth = 0.11f, SeatY = 0.82f, SeatF = -0.22f,
             BarY = 1.06f, BarF = 0.34f, BarHalfWidth = 0.36f, PegY = 0.38f, PegF = 0.02f, RiderLean = 0.16f,
@@ -81,7 +81,7 @@ public static class BikeCatalog
         new BikeSpec
         {
             Name = "Scooter 150cc", Engine = "150cc CVT", UnlockPoints = 75_000, Style = BikeStyle.ModernScooter,
-            TopSpeedKmh = 118, Acceleration = 5.8f, Braking = 10, Steering = 6.8f, Response = 9f, MaxLeanDeg = 32,
+            TopSpeedKmh = 118, Acceleration = 5.8f, Braking = 10, Steering = 7.6f, Response = 10f, MaxLeanDeg = 32,
             IdleHz = 46, RedlineHz = 118, Gears = 1,
             Wheelbase = 1.34f, WheelRadius = 0.25f, TireWidth = 0.13f, SeatY = 0.82f, SeatF = -0.25f,
             BarY = 1.10f, BarF = 0.38f, BarHalfWidth = 0.35f, PegY = 0.34f, PegF = 0.24f, RiderLean = 0.04f,
@@ -99,7 +99,7 @@ public static class BikeCatalog
         new BikeSpec
         {
             Name = "Harley-Davidson Fat Boy 114", Engine = "1868cc V-twin", UnlockPoints = 250_000, Style = BikeStyle.Cruiser,
-            TopSpeedKmh = 185, Acceleration = 8.0f, Braking = 9.5f, Steering = 5.2f, Response = 4.8f, MaxLeanDeg = 30,
+            TopSpeedKmh = 250, Acceleration = 8.0f, Braking = 9.5f, Steering = 3.8f, Response = 3.6f, MaxLeanDeg = 30,
             IdleHz = 18, RedlineHz = 80, Gears = 6, Rumble = 0.85f, WheelieEase = 0.65f,
             Wheelbase = 1.67f, WheelRadius = 0.34f, TireWidth = 0.24f, SeatY = 0.66f, SeatF = -0.28f,
             BarY = 1.10f, BarF = 0.28f, BarHalfWidth = 0.46f, PegY = 0.34f, PegF = 0.52f, RiderLean = -0.08f,
@@ -108,7 +108,7 @@ public static class BikeCatalog
         new BikeSpec
         {
             Name = "Kawasaki Ninja ZX-10R", Engine = "998cc inline-four", UnlockPoints = 500_000, Style = BikeStyle.Superbike,
-            TopSpeedKmh = 299, Acceleration = 12.5f, Braking = 14, Steering = 8.2f, Response = 9f, MaxLeanDeg = 52,
+            TopSpeedKmh = 299, Acceleration = 12.5f, Braking = 14, Steering = 7.9f, Response = 9f, MaxLeanDeg = 52,
             IdleHz = 44, RedlineHz = 300, Gears = 6, WheelieEase = 1.2f,
             Wheelbase = 1.45f, WheelRadius = 0.32f, TireWidth = 0.19f, SeatY = 0.83f, SeatF = -0.28f,
             BarY = 0.92f, BarF = 0.40f, BarHalfWidth = 0.30f, PegY = 0.43f, PegF = -0.24f, RiderLean = 0.72f,
@@ -117,7 +117,7 @@ public static class BikeCatalog
         new BikeSpec
         {
             Name = "BMW M 1000 RR", Engine = "999cc inline-four", UnlockPoints = 1_250_000, Style = BikeStyle.Superbike,
-            TopSpeedKmh = 314, Acceleration = 13.6f, Braking = 15.5f, Steering = 9.0f, Response = 10.5f, MaxLeanDeg = 55,
+            TopSpeedKmh = 314, Acceleration = 13.6f, Braking = 15.5f, Steering = 8.6f, Response = 9.8f, MaxLeanDeg = 55,
             IdleHz = 48, RedlineHz = 325, Gears = 6, WheelieEase = 1.15f,
             Wheelbase = 1.46f, WheelRadius = 0.32f, TireWidth = 0.20f, SeatY = 0.84f, SeatF = -0.30f,
             BarY = 0.91f, BarF = 0.41f, BarHalfWidth = 0.30f, PegY = 0.45f, PegF = -0.26f, RiderLean = 0.76f,

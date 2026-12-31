@@ -25,6 +25,7 @@ public sealed class Game : IDisposable
     private const float RollingStart = 13;   // m/s: start moving so traffic is there to weave through
     private readonly Scenery _scenery = new();
     private readonly Renderer _renderer;
+    private readonly Particles _particles = new();
     private readonly SoundSystem _audio;
     private float _time, _saveTimer;
     private Quality _lastDensity;
@@ -132,6 +133,7 @@ public sealed class Game : IDisposable
         _scenery.Stream(Player.S, Graphics.ViewDistance);
         Cameras.Update(dt, Player, Graphics.Smoothing, _time);
         _audio.Update(Player.Spec, Player.SpeedKmh, input.Throttle && !paused, paused || Player.Crashed);
+        _particles.Update(dt, Player, Player.Transform(), paused);
     }
 
     private void Step(float dt, RideInput input)
@@ -233,7 +235,10 @@ public sealed class Game : IDisposable
         float scroll = (float)(s % 1000.0);
 
         Raylib.BeginDrawing();
-        _renderer.Render(Graphics, Cameras.Camera, _time, scroll,
+        // speed fraction of the bike's own top speed drives the motion blur (0 when parked, 1 at top speed)
+        float topMs = Player.Spec.TopSpeedKmh / 3.6f;
+        float blur = topMs > 0 ? Player.Speed / topMs : 0f;
+        _renderer.Render(Graphics, Cameras.Camera, _time, scroll, blur,
             drawShadowCasters: () =>
             {
                 _scenery.DrawProps(s, view, _time, true);
@@ -243,6 +248,8 @@ public sealed class Game : IDisposable
             drawWorld: () =>
             {
                 _scenery.DrawGround(s, view, _time);
+                Terrain.Draw(s, view);
+                _particles.Draw();
                 _scenery.DrawProps(s, view, _time, false);
                 Traffic.Draw(s, view, false);
                 DrawPlayer(Cameras.HideHead);

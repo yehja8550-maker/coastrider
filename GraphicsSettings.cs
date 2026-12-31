@@ -15,6 +15,8 @@ public sealed class GraphicsSettings
     public ShadowQuality Shadows { get; set; } = ShadowQuality.Low;
     public Quality TrafficDensity { get; set; } = Quality.Medium;
     public bool Glow { get; set; } = true;
+    /// <summary>Particles, light shafts, height haze and speed blur. Low = cheapest.</summary>
+    public Quality Effects { get; set; } = Quality.Medium;
     public bool Smoothing { get; set; } = true;
     public FpsCap FrameCap { get; set; } = FpsCap.Fps60;
 

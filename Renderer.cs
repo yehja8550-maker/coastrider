@@ -55,7 +55,11 @@ public sealed unsafe class Renderer
         int size = g.Shadows switch { ShadowQuality.Off => 0, ShadowQuality.Low => 1024, _ => 2048 };
         if (size != _shadowSize)
         {
-            if (_shadowSize != 0) Rlgl.UnloadFramebuffer(_shadow.Id);
+            if (_shadowSize != 0)
+            {
+                Rlgl.UnloadFramebuffer(_shadow.Id);
+                Rlgl.UnloadTexture(_shadow.Depth.Id);
+            }
             _shadowSize = size;
             if (size != 0) _shadow = LoadShadowMap(size);
         }
@@ -67,22 +71,26 @@ public sealed unsafe class Renderer
         t.Texture.Width = size;
         t.Texture.Height = size;
         Rlgl.EnableFramebuffer(t.Id);
-        t.Depth.Id = Rlgl.LoadTextureDepth(size, size, false);
+        t.Depth.Id = Rlgl.LoadTextureDepth(size, size, 0);
         t.Depth.Width = size;
         t.Depth.Height = size;
         t.Depth.Mipmaps = 1;
         Rlgl.FramebufferAttach(t.Id, t.Depth.Id, FramebufferAttachType.Depth, FramebufferAttachTextureType.Texture2D, 0);
-        if (!Rlgl.FramebufferComplete(t.Id)) Console.WriteLine("Shadow framebuffer incomplete");
+        if (!(bool)Rlgl.FramebufferComplete(t.Id)) Console.WriteLine("Shadow framebuffer incomplete");
         Rlgl.DisableFramebuffer();
         return t;
     }
 
-    /// <summary>Renders one frame of 3D into the current back buffer. Call between BeginDrawing/EndDrawing.</summary>
-    public void Render(GraphicsSettings g, Camera3D cam, float time, float scroll,
+    /// <summary>
+    /// Renders one frame of 3D into the current back buffer. Call between BeginDrawing/EndDrawing.
+    /// blur: 0..1 speed amount, drives the radial speed blur (motion blur).
+    /// </summary>
+    public void Render(GraphicsSettings g, Camera3D cam, float time, float scroll, float blur,
         Action drawShadowCasters, Action drawWorld)
     {
         EnsureTargets(g);
         var lit = Gfx.Lit;
+        Gfx.ViewPos = cam.Position;
         Matrix4x4 lightVP = Matrix4x4.Identity;
 
         if (_shadowSize != 0)
@@ -98,16 +106,23 @@ public sealed unsafe class Renderer
             var proj = Rlgl.GetMatrixProjection();
             Gfx.DepthPass = true;
             drawShadowCasters();
+            Gfx.FlushInstances();
             Gfx.DepthPass = false;
             Raylib.EndMode3D();
             Raylib.EndTextureMode();
             lightVP = Raymath.MatrixMultiply(view, proj);
         }
 
+        // Effects quality: how many light-shaft samples per pixel, and how thick the height haze is.
+        int shaftSteps = g.Effects switch { Quality.Low => 0, Quality.Medium => 6, _ => 12 };
+        float haze = g.Effects switch { Quality.Low => 0f, Quality.Medium => 0.0012f, _ => 0.0016f };
+
         Set(lit, "viewPos", cam.Position);
         Set(lit, "sunDir", SunDir);
         Set(lit, "fogColor", FogColor);
         Set(lit, "fogEnd", (float)g.ViewDistance);
+        Set(lit, "fogDensity", haze);
+        Set(lit, "volSteps", shaftSteps);
         Set(lit, "time", time % 1000f);
         Set(lit, "scroll", scroll);
         Set(lit, "shadowsOn", _shadowSize != 0 ? 1 : 0);
@@ -130,6 +145,7 @@ public sealed unsafe class Renderer
         Rlgl.DisableColorBlend();
         Gfx.SkyDome(cam.Position, g.ViewDistance + 150);
         drawWorld();
+        Gfx.FlushInstances();
         Raylib.EndMode3D();
         Rlgl.EnableColorBlend();
         Raylib.EndTextureMode();
@@ -147,9 +163,12 @@ public sealed unsafe class Renderer
             }
         }
 
+        // radial speed blur only when the effects setting allows it; the amount follows the bike's speed
+        float radial = g.Effects == Quality.Low ? 0f : 0.03f * Math.Clamp(blur, 0, 1) * (g.Effects == Quality.High ? 1f : 0.6f);
         Set(_composite, "texel", new Vector2(1f / _sceneW, 1f / _sceneH));
         Set(_composite, "sharpen", g.Sharpness == Quality.High ? 0.35f : 0f);
         Set(_composite, "glow", g.Glow ? 1.5f : 0f);
+        Set(_composite, "radial", radial);
         Raylib.BeginShaderMode(_composite);
         Raylib.SetShaderValueTexture(_composite, Loc(_composite, "bloomTex"), _bloomA.Texture);
         Raylib.DrawTexturePro(_scene.Texture, new Rectangle(0, 0, _sceneW, -_sceneH),
